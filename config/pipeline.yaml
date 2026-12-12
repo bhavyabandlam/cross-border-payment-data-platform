@@ -1,0 +1,26 @@
+project:
+  name: cross-border-payment-data-platform
+  environment: local
+  version: "0.1.0"
+
+generation:
+  random_seed: 42
+  customers: 1000
+  merchants: 100
+  banks: 20
+  cards: 1500
+  transactions: 10000
+
+paths:
+  source: data/source
+  bronze: data/bronze
+  silver: data/silver
+  gold: data/gold
+  quarantine: data/quarantine
+  warehouse: warehouse/payments.duckdb
+  audit_database: warehouse/audit.db
+  logs: logs
+
+processing:
+  batch_size: 10000
+  timezone: UTC

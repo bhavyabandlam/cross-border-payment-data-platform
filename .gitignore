@@ -1,0 +1,29 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Testing cache
+.pytest_cache/
+.ruff_cache/
+
+# Generated datasets
+data/
+
+# Databases
+warehouse/
+*.db
+*.duckdb
+
+# Logs
+logs/
+*.log
+
+# Sensitive configuration
+.env
+.env.*
+
+# VS Code settings
+.vscode/

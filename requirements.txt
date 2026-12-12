@@ -1,0 +1,9 @@
+pandas
+numpy
+faker
+pyarrow
+duckdb
+pandera[pandas]
+pyyaml
+pytest
+ruff
