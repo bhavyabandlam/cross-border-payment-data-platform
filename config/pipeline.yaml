@@ -1,3 +1,84 @@
+dispute:
+  probability: 0.02
+
+  min_dispute_days: 5
+  max_dispute_days: 90
+
+  min_resolution_days: 7
+  max_resolution_days: 45
+
+  status_probabilities:
+    OPEN: 0.15
+    UNDER_REVIEW: 0.25
+    CUSTOMER_WON: 0.40
+    MERCHANT_WON: 0.20
+
+  reason_probabilities:
+    UNAUTHORIZED_TRANSACTION: 0.35
+    PRODUCT_NOT_RECEIVED: 0.20
+    DUPLICATE_CHARGE: 0.15
+    INCORRECT_AMOUNT: 0.10
+    PRODUCT_NOT_AS_DESCRIBED: 0.10
+    REFUND_NOT_PROCESSED: 0.10
+refund:
+  probability: 0.05
+
+  type_probabilities:
+    FULL: 0.70
+    PARTIAL: 0.30
+
+  status_probabilities:
+    COMPLETED: 0.90
+    PENDING: 0.07
+    FAILED: 0.03
+
+  min_refund_days: 1
+  max_refund_days: 30
+
+  min_partial_percentage: 10
+  max_partial_percentage: 80
+settlement:
+  domestic_fee_bps: 150
+  cross_border_fee_bps: 250
+
+  min_settlement_days: 1
+  max_settlement_days: 3
+
+  min_delayed_days: 4
+  max_delayed_days: 7
+
+  discrepancy_bps: 200
+
+  scenario_probabilities:
+    MATCHED: 0.94
+    UNDER_SETTLED: 0.02
+    OVER_SETTLED: 0.01
+    MISSING: 0.01
+    DUPLICATE: 0.01
+    DELAYED: 0.01
+authorization:
+  response_probabilities:
+    "00": 0.90
+    "51": 0.04
+    "05": 0.02
+    "59": 0.015
+    "61": 0.015
+    "91": 0.01
+
+  min_latency_ms: 50
+  max_latency_ms: 2000
+transactions:
+  start_date: "2026-01-01"
+  end_date: "2026-03-31"
+  cross_border_probability: 0.40
+  min_amount_major: 10
+  max_amount_major: 1000
+fx:
+  start_date: "2026-01-01"
+  end_date: "2026-03-31"
+  daily_volatility: 0.002
+  reference_currency: USD
+
 project:
   name: cross-border-payment-data-platform
   environment: local
